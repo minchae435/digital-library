@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,152 +10,204 @@
 <style>
 
 body{
-    margin:0;
-    font-family:Arial, sans-serif;
-    background:#ffffff;
-    color:#333;
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#ffffff;
+    color:#333;
 }
 
 nav{
-    background:#222;
-    color:white;
-    padding:15px 30px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    position:sticky;
-    top:0;
+    background:#222;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
 }
 
 nav a{
-    color:white;
-    text-decoration:none;
-    margin-left:20px;
-    cursor:pointer;
-    font-weight:bold;
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    cursor:pointer;
+    font-weight:bold;
 }
 
 nav a:hover{
-    color:#cccccc;
+    color:#cccccc;
 }
 
 .page{
-    display:none;
+    display:none;
 }
 
 .active{
-    display:block;
+    display:block;
 }
 
 .hero{
-    text-align:center;
-    padding:70px 20px;
-    background:#f5f5f5;
+    text-align:center;
+    padding:70px 20px;
+    background:#f5f5f5;
 }
 
 .hero h1{
-    font-size:42px;
-    margin-bottom:10px;
+    font-size:42px;
+    margin-bottom:10px;
 }
 
 .hero p{
-    font-size:18px;
+    font-size:18px;
 }
 
 .section{
-    padding:40px;
+    padding:40px;
 }
 
 .section-title{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
 }
 
 .link-btn{
-    border:none;
-    background:none;
-    cursor:pointer;
-    font-size:15px;
-    color:#555;
+    border:none;
+    background:none;
+    cursor:pointer;
+    font-size:15px;
+    color:#555;
 }
 
 .book-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
 }
 
 .card{
-    background:white;
-    border-radius:14px;
-    padding:15px;
-    text-align:center;
-    box-shadow:0 3px 10px rgba(0,0,0,0.08);
-    transition:0.2s;
+    background:white;
+    border-radius:14px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+    transition:0.2s;
 }
 
 .card:hover{
-    transform:translateY(-5px);
+    transform:translateY(-5px);
 }
 
 .card img{
-    width:120px;
-    height:180px;
-    object-fit:cover;
-    border-radius:10px;
+    width:120px;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
 }
 
 .card button{
-    margin-top:10px;
-    border:none;
-    background:#222;
-    color:white;
-    padding:8px 12px;
-    border-radius:6px;
-    cursor:pointer;
+    margin-top:10px;
+    border:none;
+    background:#222;
+    color:white;
+    padding:8px 12px;
+    border-radius:6px;
+    cursor:pointer;
 }
 
 .category-bar{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
 }
 
 .category-btn{
-    padding:10px 15px;
-    border:none;
-    border-radius:20px;
-    background:#eeeeee;
-    cursor:pointer;
-    font-weight:bold;
+    padding:10px 15px;
+    border:none;
+    border-radius:20px;
+    background:#eeeeee;
+    cursor:pointer;
+    font-weight:bold;
 }
 
 .category-btn:hover{
-    background:#222;
-    color:white;
+    background:#222;
+    color:white;
 }
 
 .search-box{
-    margin-bottom:25px;
-    text-align:center;
+    margin-bottom:25px;
+    text-align:center;
 }
 
 .search-box input{
-    width:260px;
-    padding:10px;
-    border-radius:8px;
-    border:1px solid #ccc;
+    width:260px;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
 }
 
 ul{
-    list-style:none;
-    padding:0;
+    list-style:none;
+    padding:0;
 }
 
 li{
-    padding:8px 0;
+    padding:8px 0;
+}
+
+.book-tooltip{
+    position:relative;
+    display:inline-block;
+    cursor:help;
+    border-bottom:1px dotted #666;
+}
+
+.book-tooltip::after{
+    content:attr(data-tooltip);
+    position:absolute;
+    bottom:calc(100% + 12px);
+    left:50%;
+    transform:translateX(-50%);
+    width:min(300px,85vw);
+    padding:12px 14px;
+    background:#222;
+    color:#fff;
+    font-size:13px;
+    font-weight:normal;
+    line-height:1.5;
+    text-align:left;
+    border-radius:10px;
+    box-shadow:0 4px 16px rgba(0,0,0,0.25);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 0.2s, visibility 0.2s;
+    z-index:100;
+    pointer-events:none;
+    white-space:normal;
+}
+
+.book-tooltip::before{
+    content:"";
+    position:absolute;
+    bottom:calc(100% + 4px);
+    left:50%;
+    transform:translateX(-50%);
+    border:8px solid transparent;
+    border-top-color:#222;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 0.2s, visibility 0.2s;
+    z-index:100;
+    pointer-events:none;
+}
+
+.book-tooltip:hover::after,
+.book-tooltip:hover::before{
+    opacity:1;
+    visibility:visible;
 }
 
 </style>
@@ -163,97 +216,97 @@ li{
 <body>
 
 <nav>
-    <div>📚 My Library</div>
+    <div>📚 My Library</div>
 
-    <div>
-        <a onclick="showPage('home')">Home</a>
-        <a onclick="showPage('reading')">Reading List</a>
-    </div>
+    <div>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('reading')">Reading List</a>
+    </div>
 </nav>
 
 <div id="home" class="page active">
 
-    <div class="hero">
-        <h1>My Digital Library</h1>
-        <p>Discover books from every category</p>
-    </div>
+    <div class="hero">
+        <h1>My Digital Library</h1>
+        <p>Discover books from every category</p>
+    </div>
 
-    <div class="section">
+    <div class="section">
 
-        <div class="section-title">
-            <h2>recommended books</h2>
-        </div>
+        <div class="section-title">
+            <h2>🔥 Popular Top Books</h2>
+        </div>
 
-        <div class="book-grid">
+        <div class="book-grid">
 
-            <div class="card">
-                <img src="https://mphonline.com/cdn/shop/files/9781408855713_mph_Harry_Potter_and_the_Deathly_Hallows.jpg">
-                <h3>Harry Potter</h3>
-                <p>Fantasy</p>
-            </div>
+            <div class="card">
+                <img src="https://mphonline.com/cdn/shop/files/9781408855713_mph_Harry_Potter_and_the_Deathly_Hallows.jpg" alt="Harry Potter cover">
+                <h3 id="homeHarryPotterTitle">Harry Potter</h3>
+                <p>Fantasy</p>
+            </div>
 
-            <div class="card">
-                <img src=" https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd7SgH8VNFEngOnQpS08xJWCnB5m4npPkghg&s">
-                <h3>Pride & Prejudice</h3>
-                <p>Romance</p>
-            </div>
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd7SgH8VNFEngOnQpS08xJWCnB5m4npPkghg&s" alt="Pride and Prejudice cover">
+                <h3>Pride & Prejudice</h3>
+                <p>Romance</p>
+            </div>
 
-            <div class="card">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/1/1a/It_%281986%29_front_cover%2C_first_edition.jpg">
-                <h3>It</h3>
-                <p>Horror</p>
-            </div>
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/1a/It_%281986%29_front_cover%2C_first_edition.jpg" alt="It cover">
+                <h3>It</h3>
+                <p>Horror</p>
+            </div>
 
-            <div class="card">
-                <img src="https://cdn.kobo.com/book-images/4a153913-d291-4dcb-bb2f-7ff6fa65b614/1200/1200/False/sapiens-3.jpg">
-                <h3>Sapiens</h3>
-                <p>History</p>
-            </div>
+            <div class="card">
+                <img src="https://cdn.kobo.com/book-images/4a153913-d291-4dcb-bb2f-7ff6fa65b614/1200/1200/False/sapiens-3.jpg" alt="Sapiens cover">
+                <h3>Sapiens</h3>
+                <p>History</p>
+            </div>
 
-        </div>
-    </div>
+        </div>
+    </div>
 
-    <div class="section">
+    <div class="section">
 
-        <div class="section-title">
-            <h2>📂 Categories</h2>
-        </div>
+        <div class="section-title">
+            <h2>📂 Categories</h2>
+        </div>
 
-        <div class="category-bar">
-            <button class="category-btn" onclick="openCategory('Romance')">Romance</button>
-            <button class="category-btn" onclick="openCategory('Fiction')">Fiction</button>
-            <button class="category-btn" onclick="openCategory('History')">History</button>
-            <button class="category-btn" onclick="openCategory('Fantasy')">Fantasy</button>
-            <button class="category-btn" onclick="openCategory('Horror')">Horror</button>
-        </div>
+        <div class="category-bar">
+            <button class="category-btn" onclick="openCategory('Romance')">Romance</button>
+            <button class="category-btn" onclick="openCategory('Fiction')">Fiction</button>
+            <button class="category-btn" onclick="openCategory('History')">History</button>
+            <button class="category-btn" onclick="openCategory('Fantasy')">Fantasy</button>
+            <button class="category-btn" onclick="openCategory('Horror')">Horror</button>
+        </div>
 
-    </div>
+    </div>
 
 </div>
 
 <div id="categoryPage" class="page">
 
-    <div class="section">
+    <div class="section">
 
-        <h2 id="categoryTitle">Category</h2>
+        <h2 id="categoryTitle">Category</h2>
 
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Search books..." onkeyup="renderCategoryBooks()">
-        </div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search books..." onkeyup="renderCategoryBooks()">
+        </div>
 
-        <div class="book-grid" id="categoryGrid"></div>
+        <div class="book-grid" id="categoryGrid"></div>
 
-    </div>
+    </div>
 
 </div>
 
 <div id="reading" class="page">
 
-    <div class="section">
-        <h2>📖 My Reading List</h2>
+    <div class="section">
+        <h2>📖 My Reading List</h2>
 
-        <ul id="readingList"></ul>
-    </div>
+        <ul id="readingList"></ul>
+    </div>
 
 </div>
 
@@ -267,16 +320,13 @@ function setBookTooltip(element, text){
     element.setAttribute("data-tooltip", text);
 }
 
-
 const books = [
 
 {title:"Pride & Prejudice", category:"Romance"},
 {title:"Twilight", category:"Romance"},
 {title:"The Notebook", category:"Romance"},
 
-{title:"Harry Potter", category:"Fantasy" tooltip: HARRY_POTTER_SUMMARY},
-{title:"The Hobbit", category:"Fantasy"},
-{title:"Percy Jackson", category:"Fantasy"},
+{title:"Harry Potter", category:"Fantasy", tooltip: HARRY_POTTER_SUMMARY},
 {title:"The Hobbit", category:"Fantasy"},
 {title:"Percy Jackson", category:"Fantasy"},
 
@@ -295,88 +345,103 @@ const books = [
 ];
 
 function showPage(id){
-    document.querySelectorAll(".page").forEach(p=>{
-        p.classList.remove("active");
-    });
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
 
-    document.getElementById(id).classList.add("active");
+    document.getElementById(id).classList.add("active");
 }
 
 let currentCategory = "";
 
 function openCategory(category){
 
-    currentCategory = category;
+    currentCategory = category;
 
-    document.getElementById("categoryTitle").textContent = category + " Books";
+    document.getElementById("categoryTitle").textContent = category + " Books";
 
-    showPage("categoryPage");
+    showPage("categoryPage");
 
-    renderCategoryBooks();
+    renderCategoryBooks();
 }
 
 function renderCategoryBooks(){
 
-    const grid = document.getElementById("categoryGrid");
+    const grid = document.getElementById("categoryGrid");
 
-    const search = document.getElementById("searchInput").value.toLowerCase();
+    const search = document.getElementById("searchInput").value.toLowerCase();
 
-    grid.innerHTML = "";
+    grid.innerHTML = "";
 
-    books.forEach(book=>{
+    books.forEach(book=>{
 
-        if(book.category === currentCategory &&
-           book.title.toLowerCase().includes(search)){
+        if(book.category === currentCategory &&
+           book.title.toLowerCase().includes(search)){
 
-            const card = document.createElement("div");
+            const card = document.createElement("div");
 
-            card.className = "card";
+            card.className = "card";
 
-            card.innerHTML = `
-                <h3>${book.title}</h3>
-                <p>${book.category}</p>
-                <button onclick="addToReadingList('${book.title}')">
-                Add to List
-                </button>
-            `;
+            const title = document.createElement("h3");
+            title.textContent = book.title;
+            if(book.tooltip) setBookTooltip(title, book.tooltip);
 
-            grid.appendChild(card);
-        }
-    });
+            const category = document.createElement("p");
+            category.textContent = book.category;
+
+            const button = document.createElement("button");
+            button.textContent = "Add to List";
+            button.addEventListener("click", () => addToReadingList(book.title));
+
+            card.appendChild(title);
+            card.appendChild(category);
+            card.appendChild(button);
+            grid.appendChild(card);
+        }
+    });
 }
 
-let readingList = JSON.parse(localStorage.getItem("readingList")) || [];
+let readingList = [];
+try {
+    const stored = localStorage.getItem("readingList");
+    readingList = stored ? JSON.parse(stored) : [];
+} catch (error) {
+    console.warn("Invalid readingList in localStorage, resetting.", error);
+    readingList = [];
+}
 
 function addToReadingList(book){
 
-    if(!readingList.includes(book)){
+    if(!readingList.includes(book)){
 
-        readingList.push(book);
+        readingList.push(book);
 
-        localStorage.setItem("readingList",
-        JSON.stringify(readingList));
+        localStorage.setItem("readingList",
+        JSON.stringify(readingList));
 
-        renderReadingList();
-    }
+        renderReadingList();
+    }
 }
 
 function renderReadingList(){
 
-    const ul = document.getElementById("readingList");
+    const ul = document.getElementById("readingList");
 
-    ul.innerHTML = "";
+    ul.innerHTML = "";
 
-    readingList.forEach(book=>{
+    readingList.forEach(book=>{
 
-        const li = document.createElement("li");
+        const li = document.createElement("li");
 
-        li.textContent = "📘 " + book;
+        li.textContent = "📘 " + book;
 
-        ul.appendChild(li);
-    });
+        ul.appendChild(li);
+    });
 }
 
 renderReadingList();
+
+setBookTooltip(document.getElementById("homeHarryPotterTitle"), HARRY_POTTER_SUMMARY);
 
 </script>
 
