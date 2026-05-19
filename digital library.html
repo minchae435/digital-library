@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Digital Library</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#ffffff;
+    color:#333;
+}
+
+nav{
+    background:#222;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#cccccc;
+}
+
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+.hero{
+    text-align:center;
+    padding:70px 20px;
+    background:#f5f5f5;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+.section{
+    padding:40px;
+}
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.link-btn{
+    border:none;
+    background:none;
+    cursor:pointer;
+    font-size:15px;
+    color:#555;
+}
+
+.book-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:14px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+    transition:0.2s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:120px;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.card button{
+    margin-top:10px;
+    border:none;
+    background:#222;
+    color:white;
+    padding:8px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.category-bar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.category-btn{
+    padding:10px 15px;
+    border:none;
+    border-radius:20px;
+    background:#eeeeee;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.category-btn:hover{
+    background:#222;
+    color:white;
+}
+
+.search-box{
+    margin-bottom:25px;
+    text-align:center;
+}
+
+.search-box input{
+    width:260px;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+ul{
+    list-style:none;
+    padding:0;
+}
+
+li{
+    padding:8px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div>📚 My Library</div>
+
+    <div>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('reading')">Reading List</a>
+    </div>
+</nav>
+
+<div id="home" class="page active">
+
+    <div class="hero">
+        <h1>My Digital Library</h1>
+        <p>Discover books from every category</p>
+    </div>
+
+    <div class="section">
+
+        <div class="section-title">
+            <h2>recommended books</h2>
+        </div>
+
+        <div class="book-grid">
+
+            <div class="card">
+                <img src="https://mphonline.com/cdn/shop/files/9781408855713_mph_Harry_Potter_and_the_Deathly_Hallows.jpg">
+                <h3>Harry Potter</h3>
+                <p>Fantasy</p>
+            </div>
+
+            <div class="card">
+                <img src=" https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd7SgH8VNFEngOnQpS08xJWCnB5m4npPkghg&s">
+                <h3>Pride & Prejudice</h3>
+                <p>Romance</p>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/1a/It_%281986%29_front_cover%2C_first_edition.jpg">
+                <h3>It</h3>
+                <p>Horror</p>
+            </div>
+
+            <div class="card">
+                <img src="https://cdn.kobo.com/book-images/4a153913-d291-4dcb-bb2f-7ff6fa65b614/1200/1200/False/sapiens-3.jpg">
+                <h3>Sapiens</h3>
+                <p>History</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="section">
+
+        <div class="section-title">
+            <h2>📂 Categories</h2>
+        </div>
+
+        <div class="category-bar">
+            <button class="category-btn" onclick="openCategory('Romance')">Romance</button>
+            <button class="category-btn" onclick="openCategory('Fiction')">Fiction</button>
+            <button class="category-btn" onclick="openCategory('History')">History</button>
+            <button class="category-btn" onclick="openCategory('Fantasy')">Fantasy</button>
+            <button class="category-btn" onclick="openCategory('Horror')">Horror</button>
+        </div>
+
+    </div>
+
+</div>
+
+<div id="categoryPage" class="page">
+
+    <div class="section">
+
+        <h2 id="categoryTitle">Category</h2>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search books..." onkeyup="renderCategoryBooks()">
+        </div>
+
+        <div class="book-grid" id="categoryGrid"></div>
+
+    </div>
+
+</div>
+
+<div id="reading" class="page">
+
+    <div class="section">
+        <h2>📖 My Reading List</h2>
+
+        <ul id="readingList"></ul>
+    </div>
+
+</div>
+
+<script>
+
+const HARRY_POTTER_SUMMARY = "Harry, Ron, and Hermione go on a dangerous journey to find and destroy Voldemort's Horcruxes, which contain pieces of his soul. Along the way, they learn about the mysterious Deathly Hallows and face many challenges. In the end, a final battle takes place at Hogwarts, where Harry confronts Voldemort and brings peace back to the wizarding world.";
+
+function setBookTooltip(element, text){
+    if(!element || !text) return;
+    element.classList.add("book-tooltip");
+    element.setAttribute("data-tooltip", text);
+}
+
+
+const books = [
+
+{title:"Pride & Prejudice", category:"Romance"},
+{title:"Twilight", category:"Romance"},
+{title:"The Notebook", category:"Romance"},
+
+{title:"Harry Potter", category:"Fantasy" tooltip: HARRY_POTTER_SUMMARY},
+{title:"The Hobbit", category:"Fantasy"},
+{title:"Percy Jackson", category:"Fantasy"},
+{title:"The Hobbit", category:"Fantasy"},
+{title:"Percy Jackson", category:"Fantasy"},
+
+{title:"It", category:"Horror"},
+{title:"Dracula", category:"Horror"},
+{title:"Frankenstein", category:"Horror"},
+
+{title:"Sapiens", category:"History"},
+{title:"World War II", category:"History"},
+{title:"Ancient Rome", category:"History"},
+
+{title:"The Great Gatsby", category:"Fiction"},
+{title:"To Kill a Mockingbird", category:"Fiction"},
+{title:"1984", category:"Fiction"}
+
+];
+
+function showPage(id){
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+let currentCategory = "";
+
+function openCategory(category){
+
+    currentCategory = category;
+
+    document.getElementById("categoryTitle").textContent = category + " Books";
+
+    showPage("categoryPage");
+
+    renderCategoryBooks();
+}
+
+function renderCategoryBooks(){
+
+    const grid = document.getElementById("categoryGrid");
+
+    const search = document.getElementById("searchInput").value.toLowerCase();
+
+    grid.innerHTML = "";
+
+    books.forEach(book=>{
+
+        if(book.category === currentCategory &&
+           book.title.toLowerCase().includes(search)){
+
+            const card = document.createElement("div");
+
+            card.className = "card";
+
+            card.innerHTML = `
+                <h3>${book.title}</h3>
+                <p>${book.category}</p>
+                <button onclick="addToReadingList('${book.title}')">
+                Add to List
+                </button>
+            `;
+
+            grid.appendChild(card);
+        }
+    });
+}
+
+let readingList = JSON.parse(localStorage.getItem("readingList")) || [];
+
+function addToReadingList(book){
+
+    if(!readingList.includes(book)){
+
+        readingList.push(book);
+
+        localStorage.setItem("readingList",
+        JSON.stringify(readingList));
+
+        renderReadingList();
+    }
+}
+
+function renderReadingList(){
+
+    const ul = document.getElementById("readingList");
+
+    ul.innerHTML = "";
+
+    readingList.forEach(book=>{
+
+        const li = document.createElement("li");
+
+        li.textContent = "📘 " + book;
+
+        ul.appendChild(li);
+    });
+}
+
+renderReadingList();
+
+</script>
+
+</body>
+</html>
